@@ -1,0 +1,48 @@
+#######################################################
+# Custom yaci-cli start command
+#######################################################
+YACI_CLI_CMD=${YACI_CLI_CMD:-sleep infinity}
+
+yaci_store_enabled=true
+ogmios_enabled=true
+kupo_enabled=true
+
+node=node1
+yaci_cli_mode=native
+
+#######################################################
+# Ports
+#######################################################
+HOST_N2N_PORT=3001
+HOST_N2C_SOCAT_PORT=3333
+HOST_STORE_API_PORT=8080
+HOST_VIEWER_PORT=5173
+HOST_CLUSTER_API_PORT=10000
+HOST_SUBMIT_API_PORT=8090
+HOST_OGMIOS_PORT=1337
+HOST_KUPO_PORT=1442
+
+#######################################################
+# Viewer Config - DON'T CHANGE
+#######################################################
+VITE_INDEXER_BASE_URL=http://yaci-cli:8080/api/v1
+VITE_INDEXER_WS_URL=ws://localhost:${HOST_STORE_API_PORT}/ws/liveblocks
+IS_DOCKER=true
+
+#######################################################
+# Default Addreses
+# Add or remove addresses to topup ada during first run
+# Format: <address1>:<ada_amount>,<address2>:<ada_amount>,...
+#######################################################
+
+# Deployer's Seed: "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo buddy"
+# Deployer's Address: addr_test1qrp6j8zuzqazju9x9kqksrmlqguypd6ku6xqu75m99zf76c2g9x9fz9yhe8n5h9k2x6uvws7s5aqqwdmkk3clt93tjcqc2ljnk
+#
+# Collector's Seed: "ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice afford"
+# Collector's Address: addr_test1qzsk7aegh5rre3yhh5xl8r4k6vvkuqmf90fmfe9gkctu8tnpqamphkkru3r3p7va0yn0ws606fytvgq8gv4vaxekw3qs4r7hkk
+#
+# User's Seed: "test test test test test test test test test test test test test test test test test test test test test test sauce"
+# User's Address: addr_test1qryvgass5dsrf2kxl3vgfz76uhp83kv5lagzcp29tcana68ca5aqa6swlq6llfamln09tal7n5kvt4275ckwedpt4v7q48uhex
+#
+# Teh test ... sauce is used by default in Yaci-Devkit
+topup_addresses=addr_test1qryvgass5dsrf2kxl3vgfz76uhp83kv5lagzcp29tcana68ca5aqa6swlq6llfamln09tal7n5kvt4275ckwedpt4v7q48uhex:100000,addr_test1qrp6j8zuzqazju9x9kqksrmlqguypd6ku6xqu75m99zf76c2g9x9fz9yhe8n5h9k2x6uvws7s5aqqwdmkk3clt93tjcqc2ljnk:100000,addr_test1qzsk7aegh5rre3yhh5xl8r4k6vvkuqmf90fmfe9gkctu8tnpqamphkkru3r3p7va0yn0ws606fytvgq8gv4vaxekw3qs4r7hkk:100000,addr_test1qr2unerpwgg79lmu0lgp6r0f4jpwtwupm3d9u944nygcv630tqj8uphr57f2xeylny36dy6d2mh32z44hww3tkeg0ljsjlzakw:100000,addr_test1qryvgass5dsrf2kxl3vgfz76uhp83kv5lagzcp29tcana68ca5aqa6swlq6llfamln09tal7n5kvt4275ckwedpt4v7q48uhex:50,addr_test1qrp6j8zuzqazju9x9kqksrmlqguypd6ku6xqu75m99zf76c2g9x9fz9yhe8n5h9k2x6uvws7s5aqqwdmkk3clt93tjcqc2ljnk:50,addr_test1qzsk7aegh5rre3yhh5xl8r4k6vvkuqmf90fmfe9gkctu8tnpqamphkkru3r3p7va0yn0ws606fytvgq8gv4vaxekw3qs4r7hkk:50,addr_test1qr2unerpwgg79lmu0lgp6r0f4jpwtwupm3d9u944nygcv630tqj8uphr57f2xeylny36dy6d2mh32z44hww3tkeg0ljsjlzakw:50

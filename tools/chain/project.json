@@ -1,0 +1,43 @@
+{
+  "name": "chain",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/chain/",
+  "projectType": "library",
+  "targets": {
+    "spin-up": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "color": true,
+        "cwd": "tools/chain",
+        "env": {
+          "YACI_CLI_CMD": "java -jar yaci-cli.jar 'create-node -o 1 --start'"
+        }
+      },
+      "configurations": {
+        "custom": {
+          "commands": [
+            "docker compose --env-file env --env-file version up -d --wait-timeout 120",
+            "bun run scripts/waitfor_ogmios.ts http://localhost:1442/health 120"
+          ]
+        },
+        "dev": { "command": "echo 'No spin-up is required'" }
+      },
+      "defaultConfiguration": "dev"
+    },
+    "tear-down": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "tools/chain",
+        "color": true
+      },
+      "configurations": {
+        "custom": {
+          "command": "docker compose --env-file env --env-file version kill"
+        },
+        "dev": { "command": "echo 'No tear-down is required'" }
+      },
+      "defaultConfiguration": "dev"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Custom": {
+    "txs": "http://localhost:5173/transactions"
+  },
+  "Preview": {
+    "txs": "https://preview.cexplorer.io/tx"
+  },
+  "Preprod": {
+    "txs": "https://preprod.cexplorer.io/tx"
+  },
+  "Mainnet": {
+    "txs": "https://cexplorer.io/tx"
+  }
+}
